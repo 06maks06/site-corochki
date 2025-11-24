@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ панель</title>
+</head>
+<body>
+    <div>
+        <a href="{% url 'index' %}">{{ user.username }}</a>
+        <a href="{% url 'logout' %}">Выход</a>
+    </div>
+    <div>
+            <h1>Мой Не Сам</h1>
+            <div>
+                {% for i in applications %}
+                    {% if i.status == 'В работе' %}
+                        <div>
+                            <p>id {{ i.id }}</p>
+                            <p>Уникальный id: {{ i.unique_id }}</p>
+                            <p>От: {{ i.user.username }}</p>
+                            <p>Адрес: {{ i.adres }}</p>
+                            <p>Email: {{ i.email }}</p>
+                            <p>Дата: {{ i.date }}</p>
+                            <p>Услуга: {{ i.list }}</p>
+                            <p>Оплата: {{ i.list2 }}</p>
+                            <p>Статус: {{ i.status }}</p>
+                            <p>Комментарий: {{ i.comm }}</p>
+                            <form action="deny" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="id" value="{{ i.id }}">
+                                <button>Отклонить</button>
+                            </form>
+                            <form action="accept" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="id" value="{{ i.id }}">
+                                <button>Принять</button>
+                            </form>
+                        </div>
+                    {% else %}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+</body>
+</html>

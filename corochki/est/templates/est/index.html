@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная</title>
+</head>
+<body>
+    {% if user.is_authenticated %}
+        <div>
+            <a href="{% url 'index' %}">{{ user.username }}</a>
+            <a href="{% url 'index' %}">Главная</a>
+            <a href="{% url 'application' %}">Составить заявку</a>
+            <a href="{% url 'logout' %}">Выход</a>
+        </div>
+        <div>
+            <h1>Заявки</h1>
+            <div>
+                {% for i in applications %}
+                    <div>
+                        <p>id {{ i.unique_id }}</p>
+                        <p>Адрес: {{ i.adres }}</p>
+                        <p>Email: {{ i.email }}</p>
+                        <p>Дата: {{ i.date }}</p>
+                        <p>Услуга: {{ i.list }}</p>
+                        <p>Оплата: {{ i.list2 }}</p>
+                        <p>Статус: {{ i.status }}</p>
+                        <p>Комментарий: {{ i.comm }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% else %}
+        <div>
+            <a href="{% url 'auth' %}">Вход</a>
+            <a href="{% url 'index' %}">Главная</a>
+            <a href="{% url 'reg' %}">Регистрация</a>
+        </div>
+        <div>
+            <h1>Мой Не Сам</h1>
+            <h2>Закажите услугу уборки.</h2>
+        </div>
+    {% endif %}
+</body>
+</html>
