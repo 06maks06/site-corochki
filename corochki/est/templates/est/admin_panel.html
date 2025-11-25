@@ -1,16 +1,18 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'web/styles.css' %}">
     <title>Админ панель</title>
 </head>
 <body>
-    <div>
+    <div class="nav">
         <a href="{% url 'index' %}">{{ user.username }}</a>
         <a href="{% url 'logout' %}">Выход</a>
     </div>
-    <div>
+    <div class="content">
             <h1>Мой Не Сам</h1>
             <div>
                 {% for i in applications %}

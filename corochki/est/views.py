@@ -1,4 +1,5 @@
 from django.contrib.auth import logout
+from django.contrib.auth import login as auth_login
 from django.db.transaction import commit
 from django.shortcuts import render, redirect
 from .forms import UserRegistrationForm, UserLoginForm, CreateApplication
@@ -39,10 +40,10 @@ def register(request):
     if request.method == 'POST':
         form = UserRegistrationForm(request.POST)
         if form.is_valid():
-            user = form.save(commit=False)
-            user.save()
+            user = form.save()
+            auth_login(request, user)
             messages.success(request, "Вы успешно зарегистрированы!")
-            return redirect('auth')
+            return redirect('index')
     else:
         form = UserRegistrationForm()
     return render(request, 'est/register.html', {'form': form})
