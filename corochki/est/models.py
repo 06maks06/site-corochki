@@ -5,7 +5,6 @@ class User(AbstractUser):
     fio = models.CharField('ФИО', max_length=100)
     phone = models.CharField('Телефон', max_length=17)
 
-
 class Application(models.Model):
     CLEANING_CHOICES = [
         ('общий клининг', 'Общий клининг'),

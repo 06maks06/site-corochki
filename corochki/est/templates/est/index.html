@@ -9,7 +9,7 @@
 </head>
 <body>
     {% if user.is_authenticated %}
-        <div>
+        <div class="nav">
             <a href="{% url 'index' %}">{{ user.username }}</a>
             <a href="{% url 'index' %}">Главная</a>
             <a href="{% url 'application' %}">Составить заявку</a>

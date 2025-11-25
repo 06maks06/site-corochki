@@ -8,13 +8,13 @@
     <title>Оставить заявку</title>
 </head>
 <body>
-    <div>
+    <div class="nav">
         <a href="{% url 'index' %}">{{ user.username }}</a>
         <a href="{% url 'index' %}">Главная</a>
         <a href="{% url 'logout' %}">Выход</a>
     </div>
     <div>
-        <h1>Мой Не Сам</h1>
+        <h1>Корочки.есть</h1>
         <form action="" method="post">
         {% csrf_token %}
         {{ form.as_p }}
