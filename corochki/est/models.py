@@ -6,25 +6,16 @@ class User(AbstractUser):
     phone = models.CharField('Телефон', max_length=17)
 
 class Application(models.Model):
-    CLEANING_CHOICES = [
-        ('общий клининг', 'Общий клининг'),
-        ('генеральная уборка', 'Генеральная уборка'),
-        ('послестроительная уборка', 'Послестроительная уборка'),
-        ('химчистка ковров и мебели', 'Химчистка ковров и мебели')
-    ]
     PAYMENT_CHOICES = [
-        ('наличные', 'Наличные'),
-        ('банковская карта', 'Банковская карта')
+        ('наличными', 'Наличными'),
+        ('переводом по номеру телефона', 'Переводом по номеру телефона')
     ]
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     unique_id = models.IntegerField(unique=True)
-    adres = models.CharField(max_length=200, null=False)
-    email = models.CharField(max_length=200, null=False)
+    name = models.CharField(max_length=150, null=False)
     date = models.DateTimeField()
-    list = models.CharField(max_length=100, choices=CLEANING_CHOICES, null=False)
-    list2 = models.CharField(max_length=100, choices=PAYMENT_CHOICES, null=False)
-    comm = models.CharField(max_length=100)
-    status = models.CharField(max_length=20, default='В работе')
+    list = models.CharField(max_length=100, choices=PAYMENT_CHOICES)
+    status = models.CharField(max_length=20, default='Новая')
 
     def __str__(self):
         return f"Заявка #{self.unique_id} - {self.user.username}"

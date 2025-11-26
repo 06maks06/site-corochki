@@ -13,14 +13,22 @@
             <a href="{% url 'index' %}">{{ user.username }}</a>
             <a href="{% url 'index' %}">Главная</a>
             <a href="{% url 'application' %}">Составить заявку</a>
-
             <a href="{% url 'view_applications' %}">Просмотр заявок</a>
-
             <a href="{% url 'logout' %}">Выход</a>
         </div>
         <div class="content">
             <h1>Корочки.есть</h1>
-            <h2>Закажите услугу образования.</h2>
+            <div class="list_zaiv">
+                {% for i in applications %}
+                    <div class="zaiv">
+                        <p>id {{ i.unique_id }}</p>
+                        <p>Название курса: {{ i.name }}</p>
+                        <p>Дата: {{ i.date }}</p>
+                        <p>Оплата: {{ i.list }}</p>
+                        <p>Статус: {{ i.status }}</p>
+                    </div>
+                {% endfor %}
+            </div>
         </div>
     {% else %}
         <div class="nav">
@@ -30,7 +38,8 @@
         </div>
         <div class="content">
             <h1>Корочки.есть</h1>
-            <h2>Закажите услугу образования.</h2>
+            <h2>Составьте заявку на обучение по программе дополнительного профессионального образования</h2>
+            <h3>(авторизируйтесь чтобы увидеть программу дополнительного профессионального образования)</h3>
         </div>
     {% endif %}
 </body>

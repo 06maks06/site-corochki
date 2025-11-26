@@ -17,15 +17,13 @@
     <div class="content">
         <h1>Заявки</h1>
         {% if views_applications %}
-            <div>
+            <div class="list_zaiv">
                 {% for i in views_applications %}
-                <div>
+                <div class="zaiv">
                     <p>id {{ i.unique_id }}</p>
-                    <p>Адрес: {{ i.adres }}</p>
-                    <p>Email: {{ i.email }}</p>
+                    <p>Название курса: {{ i.name }}</p>
                     <p>Дата: {{ i.date }}</p>
-                    <p>Услуга: {{ i.list }}</p>
-                    <p>Оплата: {{ i.list2 }}</p>
+                    <p>Оплата: {{ i.list }}</p>
                     <p>Статус: {{ i.status }}</p>
                     <p>Отзыв: {{ i.comm }}</p>
                 </div>

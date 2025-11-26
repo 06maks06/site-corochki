@@ -26,7 +26,9 @@ def application(request):
                 applications = form.save(commit=False)
                 applications.user = request.user
                 applications.unique_id = random.randint(1500, 9999)
+                application.status = 'Новая'
                 applications.save()
+                messages.success(request, "Заявка на курс успешно создана!")
                 return redirect('index')
         else:
             form = CreateApplication()

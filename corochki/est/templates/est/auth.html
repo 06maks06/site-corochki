@@ -17,10 +17,10 @@
         {% for message in messages %}
             <p>{{ message }}</p>
         {% endfor %}
-        <form action="" method="post">
+        <form action="" class="form" method="post">
             {% csrf_token %}
             {{ form.as_p }}
-            <button type="submit">Войти</button>
+            <button type="submit" class="btnreg">Войти</button>
             <a href="{% url 'reg' %}" class="">Еще не зарегистрированы? Регистрация</a>
         </form>
     </div>
