@@ -10,4 +10,5 @@ urlpatterns = [
     path('admin_panel', admin_panel, name='admin_panel'),
     path('accept', accept, name='accept'),
     path('deny', deny, name='deny'),
+    path('view-applications', view_applications, name='view_applications')
 ]

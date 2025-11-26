@@ -12,7 +12,7 @@
         <a href="{% url 'reg' %}">Регистрация</a>
         <a href="{% url 'index' %}">Главная</a>
     </div>
-    <div>
+    <div class="content">
         <h1>Авторизация</h1>
         {% for message in messages %}
             <p>{{ message }}</p>
@@ -21,6 +21,7 @@
             {% csrf_token %}
             {{ form.as_p }}
             <button type="submit">Войти</button>
+            <a href="{% url 'reg' %}" class="">Еще не зарегистрированы? Регистрация</a>
         </form>
     </div>
 </body>

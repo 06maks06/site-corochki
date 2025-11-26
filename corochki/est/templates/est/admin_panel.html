@@ -27,7 +27,7 @@
                             <p>Услуга: {{ i.list }}</p>
                             <p>Оплата: {{ i.list2 }}</p>
                             <p>Статус: {{ i.status }}</p>
-                            <p>Комментарий: {{ i.comm }}</p>
+                            <p>Отзыв: {{ i.comm }}</p>
                             <form action="deny" method="post">
                                 {% csrf_token %}
                                 <input type="hidden" name="id" value="{{ i.id }}">

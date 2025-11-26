@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'est/styles.css' %}">
+    <title>Просмотр заявок</title>
+</head>
+<body>
+    <div class="nav">
+        <a href="{% url 'index' %}">{{ user.username }}</a>
+        <a href="{% url 'index' %}">Главная</a>
+        <a href="{% url 'application' %}">Составить заявку</a>
+        <a href="{% url 'logout' %}">Выход</a>
+    </div>
+    <div class="content">
+        <h1>Заявки</h1>
+        {% if views_applications %}
+            <div>
+                {% for i in views_applications %}
+                <div>
+                    <p>id {{ i.unique_id }}</p>
+                    <p>Адрес: {{ i.adres }}</p>
+                    <p>Email: {{ i.email }}</p>
+                    <p>Дата: {{ i.date }}</p>
+                    <p>Услуга: {{ i.list }}</p>
+                    <p>Оплата: {{ i.list2 }}</p>
+                    <p>Статус: {{ i.status }}</p>
+                    <p>Отзыв: {{ i.comm }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>У вас пока нет заявок.</p>
+            <a href="{% url 'application' %}" class="">Создать первую заявку</a>
+        {% endif %}
+    </div>
+</body>
+</html>

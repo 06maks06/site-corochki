@@ -30,7 +30,7 @@ def application(request):
                 return redirect('index')
         else:
             form = CreateApplication()
-            return render(request, 'est/application.html', {'user': request.user, 'form': form})
+        return render(request, 'est/application.html', {'user': request.user, 'form': form})
     else:
         return redirect('index')
 
@@ -63,6 +63,15 @@ def login(request):
     else:
         form = UserLoginForm()
     return render(request, 'est/auth.html', {'form': form})
+
+def view_applications(request):
+    views_applications = Application.objects.none()
+    if request.user.is_authenticated:
+        if request.user.is_superuser:
+            views_applications = Application.objects.all()
+        else:
+            views_applications = Application.objects.filter(user=request.user)
+    return render(request, 'est/view_applications.html', {'views_applications': views_applications})
 
 def logout_view(request):
     logout(request)
