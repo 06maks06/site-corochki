@@ -9,6 +9,9 @@
 </head>
 <body>
     <div class="nav">
+        <a href="{% url 'index' %}" >
+            <img src="{% static 'images/image01.webp' %}" class="nav-img">
+        </a>
         <a href="{% url 'auth' %}">Вход</a>
         <a href="{% url 'index' %}">Главная</a>
     </div>
@@ -21,7 +24,7 @@
             {% csrf_token %}
             {{ form.as_p }}
             <button type="submit">Создать пользователя</button>
-            <a href="{% url 'reg' %}" class="">Есть аккаунт? Войдите</a>
+            <a href="{% url 'auth' %}" class="">Есть аккаунт? Войдите</a>
         </form>
     </div>
 </body>

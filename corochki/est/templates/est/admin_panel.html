@@ -9,6 +9,9 @@
 </head>
 <body>
     <div class="nav">
+        <a href="{% url 'index' %}" >
+            <img src="{% static 'images/image01.webp' %}" class="nav-img">
+        </a>
         <a href="{% url 'index' %}">{{ user.username }}</a>
         <a href="{% url 'logout' %}">Выход</a>
     </div>
