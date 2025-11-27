@@ -25,9 +25,18 @@
             </div>
         </div>
         <div class="content">
-            <h1>Корочки.есть</h1>
-            <h2>Добро пожаловать!</h2>
+            <h1>Добро пожаловать! Корочки.есть приветствуют вас!</h1>
             <p>Используйте меню для работы с заявками</p>
+        </div>
+        <div class="slider">
+            <div class="slides">
+                <img src="{% static 'images/slide1.webp' %}" class="slide active">
+                <img src="{% static 'images/slide2.webp' %}" class="slide">
+                <img src="{% static 'images/slide3.webp' %}" class="slide">
+                <img src="{% static 'images/slide4.webp' %}" class="slide">
+            </div>
+            <button class="slider-btn prev" onclick="changeSlide(-1)">❮</button>
+            <button class="slider-btn next" onclick="changeSlide(1)">❯</button>
         </div>
     {% else %}
         <div class="nav">
