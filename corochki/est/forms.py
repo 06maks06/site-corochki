@@ -72,14 +72,19 @@ class UserLoginForm(AuthenticationForm):
     )
 
 class CreateApplication(forms.ModelForm):
+    COURSE_CHOICES = [
+        ('основы алгоритмизации и программирования', 'Основы алгоритмизации и программирования'),
+        ('основы веб-дизайна', 'Основы веб-дизайна'),
+        ('основы проектирования баз данных', 'Основы проектирования баз данных')
+    ]
     PAYMENT_CHOICES = [
         ('наличными', 'Наличными'),
         ('переводом по номеру телефона', 'Переводом по номеру телефона')
     ]
-    name = forms.CharField(max_length=150, label='Название курса', widget=forms.TextInput(attrs={'placeholder': 'Введите наименование курса'}))
+    list = forms.ChoiceField(label='Название курса', choices=COURSE_CHOICES)
     date = forms.DateTimeField(label='Дата', widget=forms.TextInput(attrs={'placeholder': 'Введите дату начала обучения'}))
-    list = forms.ChoiceField(label='Способ оплаты', choices=PAYMENT_CHOICES)
+    list2 = forms.ChoiceField(label='Способ оплаты', choices=PAYMENT_CHOICES)
 
     class Meta:
         model = Application
-        fields = ['name', 'date', 'list']
+        fields = ['list', 'date', 'list2']

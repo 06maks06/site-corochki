@@ -9,23 +9,30 @@
 </head>
 <body>
     <div class="nav">
-        <a href="{% url 'index' %}" >
-            <img src="{% static 'images/image01.webp' %}" class="nav-img">
-        </a>
-        <a href="{% url 'reg' %}">Регистрация</a>
-        <a href="{% url 'index' %}">Главная</a>
+        <div class="nav-brand">
+            <a href="{% url 'index' %}">
+                <img src="{% static 'images/image01.webp' %}" class="nav-img">
+                <span>Корочки.есть</span>
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'reg' %}">Регистрация</a>
+            <a href="{% url 'index' %}">Главная</a>
+        </div>
     </div>
     <div class="content">
-        <h1>Авторизация</h1>
-        {% for message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-        <form action="" class="form" method="post">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit" class="btnreg">Войти</button>
-            <a href="{% url 'reg' %}" class="">Еще не зарегистрированы? Регистрация</a>
-        </form>
+        <div class="form">
+            <h2>Авторизация</h2>
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="">Войти</button>
+                <a href="{% url 'reg' %}" class="">Еще не зарегистрированы? Регистрация</a>
+            </form>
+        </div>
     </div>
 </body>
 </html>

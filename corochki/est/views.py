@@ -4,6 +4,7 @@ from django.db.transaction import commit
 from django.shortcuts import render, redirect
 from .forms import UserRegistrationForm, UserLoginForm, CreateApplication
 from django.contrib import messages, auth
+from django.utils import timezone
 import random
 from .models import Application
 
@@ -28,7 +29,6 @@ def application(request):
                 applications.unique_id = random.randint(1500, 9999)
                 application.status = 'Новая'
                 applications.save()
-                messages.success(request, "Заявка на курс успешно создана!")
                 return redirect('index')
         else:
             form = CreateApplication()
@@ -44,7 +44,6 @@ def register(request):
         if form.is_valid():
             user = form.save()
             auth_login(request, user)
-            messages.success(request, "Вы успешно зарегистрированы!")
             return redirect('index')
     else:
         form = UserRegistrationForm()
@@ -68,12 +67,37 @@ def login(request):
 
 def view_applications(request):
     views_applications = Application.objects.none()
+    if request.method == 'POST' and 'feedback' in request.POST:
+        application_id = request.POST.get('application_id')
+        feedback_text = request.POST.get('feedback')
+        try:
+            application = Application.objects.get(id=application_id, user=request.user)
+            if application.status == 'Обучение завершено':
+                application.feedback = feedback_text
+                application.save()
+                messages.success(request, "Отзыв сохранен!")
+            else:
+                messages.error(request, "Отзыв можно оставить только после завершения обучения")
+        except:
+            messages.error(request, "Ошибка сохранения отзыва")
+        return redirect('view_applications')
     if request.user.is_authenticated:
         if request.user.is_superuser:
             views_applications = Application.objects.all()
         else:
             views_applications = Application.objects.filter(user=request.user)
     return render(request, 'est/view_applications.html', {'views_applications': views_applications})
+
+def complete_course(request, app_id):
+    if request.user.is_superuser:
+        try:
+            application = Application.objects.get(id=app_id)
+            application.status = 'Обучение завершено'
+            application.save()
+            messages.success(request, f"Курс #{application.unique_id} отмечен как завершенный")
+        except Application.DoesNotExist:
+            messages.error(request, "Заявка не найдена")
+    return redirect('admin_panel')
 
 def logout_view(request):
     logout(request)
@@ -85,21 +109,3 @@ def admin_panel(request):
         return render(request, 'est/admin_panel.html', {'applications': applications})
     else:
         return redirect('index')
-
-def deny(request):
-    if request.method == 'POST':
-        application_id = request.POST.get('id')
-        application = Application.objects.get(id=application_id)
-        application.status = 'Отклонено'
-        application.save()
-        return redirect('admin_panel')
-    return redirect('admin_panel')
-
-def accept(request):
-    if request.method == 'POST':
-        application_id = request.POST.get('id')
-        application = Application.objects.get(id=application_id)
-        application.status = 'Принято'
-        application.save()
-        return redirect('admin_panel')
-    return redirect('admin_panel')

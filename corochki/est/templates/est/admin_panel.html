@@ -9,42 +9,36 @@
 </head>
 <body>
     <div class="nav">
-        <a href="{% url 'index' %}" >
-            <img src="{% static 'images/image01.webp' %}" class="nav-img">
-        </a>
-        <a href="{% url 'index' %}">{{ user.username }}</a>
-        <a href="{% url 'logout' %}">Выход</a>
+        <div class="nav-brand">
+            <a href="{% url 'index' %}">
+                <img src="{% static 'images/image01.webp' %}" class="nav-img">
+                <span>Корочки.есть</span>
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'index' %}">{{ user.username }}</a>
+            <a href="{% url 'logout' %}">Выход</a>
+        </div>
     </div>
     <div class="content">
-            <h1>Корочки.есть</h1>
+        <h1>Панель администратора</h1>
+        {% if applications %}
             <div class="list_zaiv">
                 {% for i in applications %}
-                    {% if i.status == 'Новая' %}
-                        <div class="zaiv">
-                            <p>id {{ i.id }}</p>
-                            <p>Уникальный id: {{ i.unique_id }}</p>
-                            <p>От: {{ i.user.username }}</p>
-                            <p>Название курса: {{ i.name }}</p>
-                            <p>Дата: {{ i.date }}</p>
-                            <p>Оплата: {{ i.list }}</p>
-                            <p>Статус: {{ i.status }}</p>
-                            <p>Отзыв: {{ i.comm }}</p>
-                            <form action="deny" method="post" class="fda">
-                                {% csrf_token %}
-                                <input type="hidden" name="id" value="{{ i.id }}">
-                                <button class="deny">Отклонить</button>
-                            </form>
-                            <form action="accept" method="post" class="fda">
-                                {% csrf_token %}
-                                <input type="hidden" name="id" value="{{ i.id }}">
-                                <button class="accept">Принять</button>
-                            </form>
-                        </div>
-                    {% else %}
-                    {% endif %}
-                {% endfor %}
+                <div class="zaiv">
+                    <p>id {{ i.id }}</p>
+                    <p>Уникальный id: {{ i.unique_id }}</p>
+                    <p>От: {{ i.user.username }}</p>
+                    <p>Название курса: {{ i.list }}</p>
+                    <p>Дата: {{ i.date }}</p>
+                    <p>Оплата: {{ i.list2 }}</p>
+                    <p>Статус: {{ i.status }}</p>
+                </div>
+                    {% endfor %}
             </div>
-        </div>
+        {% else %}
+            <p>Заявок пока нет.</p>
+        {% endif %}
     </div>
 </body>
 </html>

@@ -15,32 +15,51 @@
     font-weight: normal;
     font-style: normal;
 }
+
 body{
     font-family: 'Open Sans', sans-serif;
-/*  background-image: url('bg.jpg');*/
+    background-color: #f8fafc;
+    color: #1e293b;
 }
 h1, h2, h3 {
     font-family: 'Nunito', sans-serif;
+    color: #1e40af;
 }
-.nav{
+.nav {
     display: flex;
-    justify-content: space-around;
     align-items: center;
-    padding: 10px 0px 10px 0px;
-    background-color: #FFD073;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background-color: #2563eb;
     font-size: 20px;
+    color: white;
 }
-.nav-img{
+.nav-brand a {
+    display: flex;
+    align-items: center;
+    color: white;
+}
+.nav-img {
     width: 140px;
     height: 80px;
+    margin-right: 10px;
     border-radius: 50px;
 }
+.nav-links a {
+    margin-left: 15px;
+    text-decoration: none;
+    margin-right: 50px;
+    color: white;
+}
+.nav-links a:hover {
+    color: #f59e0b;
+}
 a{
-    color: black;
+    color: #2563eb;
     text-decoration: none;
 }
-h2{
-    margin-top: 200px;
+a:hover {
+    color: #1e40af;
 }
 .content{
     display: flex;
@@ -50,10 +69,32 @@ h2{
     margin-top: 20px;
     font-size: 25px;
 }
-input{
-    width: 230px;
-    height: 20px;
-    margin: 10px 0 20px 0;
+.form input, .form select, .form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 16px;
+}
+.form input:focus, .form select:focus, .form textarea:focus {
+    border-color: #2563eb;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+.form button {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+.form button:hover {
+    background: #1e40af;
 }
 .list_zaiv{
     display: flex;
@@ -62,22 +103,13 @@ input{
     gap: 5em;
 }
 .zaiv{
-    border: grey 1px solid;
+    border: 1px solid #e2e8f0;
     padding: 15px;
     margin: 50px;
     border-radius: 10px;
-    background-color: #DBD7D2;
-}
-.deny{
-    background-color: #D5D5D5;
-    margin-right: 50px;
-    padding: 5px;
-    font-size: 18px;
-}
-.accept{
-    background-color: #D5D5D5;
-    padding: 5px;
-    font-size: 18px;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-left: 4px solid #2563eb;
 }
 .fda{
     display: inline-block;
@@ -85,14 +117,64 @@ input{
 .btnreg{
     margin-top: 20px;
     padding: 20px;
-    background-color: #4d606e;
-    border-radius: 1px;
+    background-color: #2563eb;
+    border-radius: 50px;
     color: white;
     font-size: 20px;
+    border: none;
+    cursor: pointer;
+}
+.btnreg:hover {
+    background-color: #1e40af;
 }
 .form{
-    width: 25%;
-    display: flex;
-    flex-direction: column;
-    margin: 20px;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    max-width: 400px;
+    margin: 50px auto;
+}
+
+.alert {
+    padding: 10px;
+    background: #dbeafe;
+    border: 1px solid #2563eb;
+    border-radius: 4px;
+    margin: 10px 0;
+    color: #1e293b;
+}
+
+.feedback {
+    background: #f0f9ff;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+    border-left: 4px solid #dbeafe;
+}
+
+.feedback-form {
+    margin-top: 10px;
+}
+
+.feedback-form textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    background-color: white;
+}
+
+.feedback-form button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.feedback-form button:hover {
+    background: #1e40af;
 }
