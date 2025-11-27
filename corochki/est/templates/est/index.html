@@ -30,13 +30,13 @@
         </div>
         <div class="slider">
             <div class="slides">
-                <img src="{% static 'images/slide1.webp' %}" class="slide active">
-                <img src="{% static 'images/slide2.webp' %}" class="slide">
-                <img src="{% static 'images/slide3.webp' %}" class="slide">
-                <img src="{% static 'images/slide4.webp' %}" class="slide">
+                <img src="{% static 'images/image06.webp' %}" class="slide active">
+                <img src="{% static 'images/image07.webp' %}" class="slide">
+                <img src="{% static 'images/image08.webp' %}" class="slide">
+                <img src="{% static 'images/image13.webp' %}" class="slide">
             </div>
-            <button class="slider-btn prev" onclick="changeSlide(-1)">❮</button>
-            <button class="slider-btn next" onclick="changeSlide(1)">❯</button>
+            <button class="slider-btn prev" onclick="changeSlide(-1)"><</button>
+            <button class="slider-btn next" onclick="changeSlide(1)">></button>
         </div>
     {% else %}
         <div class="nav">
@@ -59,4 +59,25 @@
         </div>
     {% endif %}
 </body>
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+let slideInterval;
+function showSlide(n) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    currentSlide = (n + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+}
+function changeSlide(n) {
+    showSlide(currentSlide + n);
+}
+function startSlider() {
+    slideInterval = setInterval(() => changeSlide(1), 3000);
+}
+const slider = document.querySelector('.slider');
+slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+slider.addEventListener('mouseleave', startSlider);
+showSlide(0);
+startSlider();
+</script>
 </html>
