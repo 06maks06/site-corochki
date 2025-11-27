@@ -15,7 +15,6 @@
     font-weight: normal;
     font-style: normal;
 }
-
 body{
     font-family: 'Open Sans', sans-serif;
     background-color: #f8fafc;
@@ -23,7 +22,7 @@ body{
 }
 h1, h2, h3 {
     font-family: 'Nunito', sans-serif;
-    color: #1e40af;
+    color: #2045bd;
 }
 .nav {
     display: flex;
@@ -72,7 +71,7 @@ a:hover {
 .form input, .form select, .form textarea {
     width: 100%;
     padding: 12px;
-    margin: 8px 0;
+    margin: 5px 0 !important;
     border: 2px solid #e2e8f0;
     border-radius: 6px;
     font-size: 16px;
@@ -114,28 +113,28 @@ a:hover {
 .fda{
     display: inline-block;
 }
-.btnreg{
-    margin-top: 20px;
-    padding: 20px;
-    background-color: #2563eb;
-    border-radius: 50px;
-    color: white;
-    font-size: 20px;
-    border: none;
-    cursor: pointer;
-}
-.btnreg:hover {
-    background-color: #1e40af;
-}
 .form{
     background: white;
     padding: 30px;
     border-radius: 10px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    max-width: 400px;
+    max-width: 450px;
     margin: 50px auto;
 }
-
+.form p {
+    margin: 20px 0 !important;
+    padding: 0 !important;
+}
+.form form input {
+    margin: 5px 0;
+}
+.form a {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #2563eb;
+    text-decoration: none;
+}
 .alert {
     padding: 10px;
     background: #dbeafe;
@@ -144,7 +143,6 @@ a:hover {
     margin: 10px 0;
     color: #1e293b;
 }
-
 .feedback {
     background: #f0f9ff;
     padding: 10px;
@@ -152,11 +150,9 @@ a:hover {
     margin-top: 10px;
     border-left: 4px solid #dbeafe;
 }
-
 .feedback-form {
     margin-top: 10px;
 }
-
 .feedback-form textarea {
     width: 100%;
     padding: 8px;
@@ -165,7 +161,6 @@ a:hover {
     margin-bottom: 5px;
     background-color: white;
 }
-
 .feedback-form button {
     background: #2563eb;
     color: white;
@@ -174,7 +169,6 @@ a:hover {
     border-radius: 4px;
     cursor: pointer;
 }
-
 .feedback-form button:hover {
     background: #1e40af;
 }

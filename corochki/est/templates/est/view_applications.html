@@ -41,14 +41,13 @@
                     {% if i.status == 'Обучение завершено' %}
                         {% if i.feedback %}
                             <div class="feedback">
-                                <strong>Ваш отзыв:</strong>
-                                <p>"{{ i.feedback }}"</p>
+                                <p>Ваш отзыв: {{ i.feedback }}"</p>
                             </div>
                         {% else %}
                             <form method="post" class="feedback-form">
                                 {% csrf_token %}
                                 <input type="hidden" name="application_id" value="{{ i.id }}">
-                                <textarea name="feedback" placeholder="Напишите отзыв о курсе..." rows="4" required></textarea>
+                                <textarea name="feedback" placeholder="Напишите отзыв о курсе..." rows="3" required></textarea>
                                 <button type="submit">Отравить отзыв</button>
                             </form>
                         {% endif %}

@@ -26,17 +26,8 @@
         </div>
         <div class="content">
             <h1>Корочки.есть</h1>
-            <div class="list_zaiv">
-                {% for i in applications %}
-                    <div class="zaiv">
-                        <p>id {{ i.unique_id }}</p>
-                        <p>Название курса: {{ i.list }}</p>
-                        <p>Дата: {{ i.date }}</p>
-                        <p>Оплата: {{ i.list2 }}</p>
-                        <p>Статус: {{ i.status }}</p>
-                    </div>
-                {% endfor %}
-            </div>
+            <h2>Добро пожаловать!</h2>
+            <p>Используйте меню для работы с заявками</p>
         </div>
     {% else %}
         <div class="nav">

@@ -29,8 +29,8 @@
             <form method="post">
                 {% csrf_token %}
                 {{ form.as_p }}
-                <button type="submit" class="">Войти</button>
-                <a href="{% url 'reg' %}" class="">Еще не зарегистрированы? Регистрация</a>
+                <button type="submit">Войти</button>
+                <a href="{% url 'reg' %}">Еще не зарегистрированы? Регистрация</a>
             </form>
         </div>
     </div>

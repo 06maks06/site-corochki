@@ -23,11 +23,11 @@
     </div>
     <div class="content">
         <div class="form">
-            <h2>Корочки.есть</h2>
-            <form action="" class="form" method="post">
+            <h2>Заявка</h2>
+            <form method="post">
                 {% csrf_token %}
                 {{ form.as_p }}
-                <button type="submit" class="btnreg">Составить заявку</button>
+                <button type="submit">Составить заявку</button>
             </form>
         </div>
     </div>
