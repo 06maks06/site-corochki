@@ -29,7 +29,7 @@ def application(request):
                 applications.unique_id = random.randint(1500, 9999)
                 application.status = 'Новая'
                 applications.save()
-                return redirect('index')
+                return redirect('view_applications')
         else:
             form = CreateApplication()
         return render(request, 'est/application.html', {'user': request.user, 'form': form})

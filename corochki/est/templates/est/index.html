@@ -101,46 +101,31 @@
             <h3>(авторизируйтесь чтобы увидеть программу дополнительного профессионального образования)</h3>
         </div>
     {% endif %}
-    {% if user.is_authenticated %}
-        <script>
-        console.log('Скрипт слайдера запущен');
+    <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const slider = document.querySelector('.slider');
 
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.slide');
-        const slider = document.querySelector('.slider');
+    function showSlide(n) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        currentSlide = (n + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+    }
 
-        console.log('Найдено слайдов:', slides.length);
-        console.log('Слайдер найден:', slider);
+    function changeSlide(n) {
+        showSlide(currentSlide + n);
+    }
 
-        function showSlide(n) {
-            console.log('Показ слайда:', n);
-            slides.forEach(slide => slide.classList.remove('active'));
-            currentSlide = (n + slides.length) % slides.length;
-            slides[currentSlide].classList.add('active');
-        }
+    function startSlider() {
+        slideInterval = setInterval(() => changeSlide(1), 3000);
+    }
 
-        function changeSlide(n) {
-            showSlide(currentSlide + n);
-        }
-
-        function startSlider() {
-            console.log('Слайдер запущен');
-            slideInterval = setInterval(() => changeSlide(1), 3000);
-        }
-
-        if (slider && slides.length > 0) {
-            console.log('Инициализация слайдера');
-            slider.addEventListener('mouseenter', () => {
-                console.log('Пауза слайдера');
-                clearInterval(slideInterval);
-            });
-            slider.addEventListener('mouseleave', startSlider);
-            showSlide(0);
-            startSlider();
-        } else {
-            console.log('Слайдер или слайды не найдены');
-        }
-        </script>
-    {% endif %}
+    if (slider && slides.length > 0) {
+        slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+        slider.addEventListener('mouseleave', startSlider);
+        showSlide(0);
+        startSlider();
+    }
+    </script>
 </body>
 </html>

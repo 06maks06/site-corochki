@@ -33,6 +33,11 @@
                     <p>Дата: {{ i.date }}</p>
                     <p>Оплата: {{ i.list2 }}</p>
                     <p>Статус: {{ i.status }}</p>
+                    {% if i.feedback %}
+                        <p>Отзыв пользователя: {{ i.feedback }}</p>
+                    {% else %}
+                        <p>Отзыва нет</p>
+                    {% endif %}
                 </div>
                     {% endfor %}
             </div>

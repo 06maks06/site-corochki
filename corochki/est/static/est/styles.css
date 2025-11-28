@@ -99,13 +99,13 @@ a:hover {
 .form button:hover {
     background: #1e40af;
 }
-.list_zaiv{
+.list_zaiv {
     display: flex;
     flex-wrap: wrap-reverse;
     align-content: space-around;
     gap: 5em;
 }
-.zaiv{
+.zaiv {
     border: 1px solid #e2e8f0;
     padding: 15px;
     margin: 50px;
@@ -114,10 +114,7 @@ a:hover {
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     border-left: 4px solid #2563eb;
 }
-.fda{
-    display: inline-block;
-}
-.form{
+.form {
     background: white;
     padding: 30px;
     border-radius: 10px;
@@ -128,9 +125,6 @@ a:hover {
 .form p {
     margin: 20px 0 !important;
     padding: 0 !important;
-}
-.form form input {
-    margin: 5px 0;
 }
 .form a {
     display: block;
@@ -192,7 +186,7 @@ a:hover {
     width: 100%;
 }
 .slide {
-     width: 100%;
+    width: 100%;
     height: 100%;
     object-fit: cover;
     position: absolute;
@@ -280,4 +274,29 @@ a:hover {
 .course-item h4 {
     color: #1e40af;
     margin-bottom: 8px;
+}
+@media (max-width: 390px) {
+    .slider {
+        height: 200px;
+        border-radius: 10px;
+    }
+    .slider-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+    .nav-links a {
+        margin-right: 20px;
+        font-size: 16px;
+    }
+    .nav-img {
+        width: 100px;
+        height: 60px;
+    }
+    .nav {
+        flex-direction: column;
+        padding: 10px;
+    }
+    .nav-links {
+        margin-top: 10px;
+    }
 }
