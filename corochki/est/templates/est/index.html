@@ -25,18 +25,61 @@
             </div>
         </div>
         <div class="content">
-            <h1>Добро пожаловать! Корочки.есть приветствуют вас!</h1>
-            <p>Используйте меню для работы с заявками</p>
-        </div>
-        <div class="slider">
-            <div class="slides">
-                <img src="{% static 'images/image06.webp' %}" class="slide active">
-                <img src="{% static 'images/image07.webp' %}" class="slide">
-                <img src="{% static 'images/image08.webp' %}" class="slide">
-                <img src="{% static 'images/image13.webp' %}" class="slide">
+            <h1>Корочки.есть</h1>
+            <div class="hero-section">
+                <h2>Дополнительное профессиональное образование</h2>
+                <p class="hero-text">Получите востребованную профессию и официальный диплом с нашей помощью</p>
+                <p class="hero-text">Оборудованные помещения для проведения занятий:</p>
             </div>
-            <button class="slider-btn prev" onclick="changeSlide(-1)"><</button>
-            <button class="slider-btn next" onclick="changeSlide(1)">></button>
+            <div class="slider">
+                <div class="slides">
+                    <img src="{% static 'images/image06.webp' %}" class="slide active">
+                    <img src="{% static 'images/image07.webp' %}" class="slide">
+                    <img src="{% static 'images/image08.webp' %}" class="slide">
+                    <img src="{% static 'images/image13.webp' %}" class="slide">
+                </div>
+                <button class="slider-btn prev" onclick="changeSlide(-1)"><</button>
+                <button class="slider-btn next" onclick="changeSlide(1)">></button>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <h3>Аккредитованные программы образования</h3>
+                    <p>Все курсы соответствуют государственным стандартам дополнительного образования</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Гибкий график</h3>
+                    <p>Учитесь в удобное время без отрыва от работы</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Официальный диплом</h3>
+                    <p>Получите документ государственного образца после успешного завершения</p>
+                </div>
+            </div>
+            <div class="cta-section">
+                <h2>Готовы начать обучение?</h2>
+                <p>Выберите программу и подайте заявку прямо сейчас</p>
+                <div class="cta-buttons">
+                    <a href="{% url 'application' %}" class="btn-primary">Подать заявку на курс</a> |
+                    <a href="{% url 'view_applications' %}" class="btn-secondary">Мои заявки</a>
+                </div>
+            </div>
+            <div class="courses-preview">
+                <h2>Популярные программы обучения</h2>
+                <div class="course-list">
+                    <div class="course-item">
+                        <h4>Основы алгоритмизации и программирования</h4>
+                        <p>Освойте фундаментальные принципы создания программ</p>
+                    </div>
+                    <div class="course-item">
+                        <h4>Основы веб-дизайна</h4>
+                        <p>Научитесь создавать современные и удобные интерфейсы</p>
+                    </div>
+                    <div class="course-item">
+                        <h4>Основы проектирования баз данных</h4>
+                        <p>Изучите принципы работы с данными и их хранения</p>
+                    </div>
+                </div>
+            </div>
         </div>
     {% else %}
         <div class="nav">
@@ -58,26 +101,46 @@
             <h3>(авторизируйтесь чтобы увидеть программу дополнительного профессионального образования)</h3>
         </div>
     {% endif %}
+    {% if user.is_authenticated %}
+        <script>
+        console.log('Скрипт слайдера запущен');
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const slider = document.querySelector('.slider');
+
+        console.log('Найдено слайдов:', slides.length);
+        console.log('Слайдер найден:', slider);
+
+        function showSlide(n) {
+            console.log('Показ слайда:', n);
+            slides.forEach(slide => slide.classList.remove('active'));
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function changeSlide(n) {
+            showSlide(currentSlide + n);
+        }
+
+        function startSlider() {
+            console.log('Слайдер запущен');
+            slideInterval = setInterval(() => changeSlide(1), 3000);
+        }
+
+        if (slider && slides.length > 0) {
+            console.log('Инициализация слайдера');
+            slider.addEventListener('mouseenter', () => {
+                console.log('Пауза слайдера');
+                clearInterval(slideInterval);
+            });
+            slider.addEventListener('mouseleave', startSlider);
+            showSlide(0);
+            startSlider();
+        } else {
+            console.log('Слайдер или слайды не найдены');
+        }
+        </script>
+    {% endif %}
 </body>
-<script>
-let currentSlide = 0;
-const slides = document.querySelectorAll('.slide');
-let slideInterval;
-function showSlide(n) {
-    slides.forEach(slide => slide.classList.remove('active'));
-    currentSlide = (n + slides.length) % slides.length;
-    slides[currentSlide].classList.add('active');
-}
-function changeSlide(n) {
-    showSlide(currentSlide + n);
-}
-function startSlider() {
-    slideInterval = setInterval(() => changeSlide(1), 3000);
-}
-const slider = document.querySelector('.slider');
-slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
-slider.addEventListener('mouseleave', startSlider);
-showSlide(0);
-startSlider();
-</script>
 </html>
